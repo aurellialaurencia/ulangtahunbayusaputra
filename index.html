@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bayu 🩷</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(circle at 20% 20%,#FFF9FC 0%,#FFD6E7 45%,#F8AFCB 100%);font-family:'Plus Jakarta Sans',sans-serif;color:#4A1C33;overflow:hidden;height:100vh}
+  .float{position:fixed;z-index:1;pointer-events:none;animation:fall linear infinite;opacity:.8}
+  @keyframes fall{0%{transform:translateY(-50px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+  .hud{position:fixed;top:14px;left:16px;right:16px;z-index:50;display:flex;justify-content:space-between;align-items:center}
+  .dots{display:flex;gap:5px;background:rgba(255,249,252,.9);padding:7px 11px;border-radius:999px;box-shadow:0 6px 20px rgba(232,121,169,.2)}
+  .dots span{width:7px;height:7px;border-radius:50%;background:#F8AFCB;transition:.3s}
+  .dots span.active{width:18px;border-radius:99px;background:#FF4F9A}
+  main{position:relative;z-index:10;height:100%;display:flex;align-items:center;justify-content:center;padding:58px 18px 22px}
+  .scene{position:absolute;inset:56px 16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:translateY(24px);transition:.6s;overflow-y:auto;scrollbar-width:none}
+  .scene::-webkit-scrollbar{display:none}
+  .scene.active{opacity:1;visibility:visible;transform:none}
+  .card{width:100%;max-width:430px;background:rgba(255,249,252,.95);border:2px solid #fff;border-radius:30px;padding:28px 22px;box-shadow:0 18px 45px rgba(232,121,169,.3);position:relative}
+  .card:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#FF4F9A,#FFC947,#FF4F9A);background-size:200% auto;animation:sh 3s linear infinite;border-radius:30px 30px 0 0}
+  @keyframes sh{to{background-position:200% center}}
+  h1{font-family:'Fredoka';line-height:1.25}
+  .sub{font-size:.95rem;line-height:1.65;color:#824463;margin-top:10px}
+  .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:#FFD6E7;color:#FF4F9A;font-family:'Fredoka';font-size:.82rem;font-weight:600;margin-bottom:10px}
+  .btn{margin-top:20px;display:flex;align-items:center;justify-content:center;min-height:50px;padding:13px 28px;border:none;border-radius:999px;background:linear-gradient(135deg,#FF4F9A,#E879A9);color:#fff;font-family:'Fredoka';font-size:1.02rem;font-weight:600;cursor:pointer;box-shadow:0 10px 25px rgba(255,79,154,.38);width:100%}
+  .btn2{margin-top:10px;background:#fff;color:#FF4F9A;border:1.5px solid #E879A9;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-family:'Fredoka';font-size:.9rem;font-weight:600;cursor:pointer;width:100%}
+  .caveat{font-family:'Caveat';font-size:1.75rem;color:#FF4F9A;font-weight:700}
+  .letter{background:#FFFDFB;border:1.5px solid #F8AFCB;border-radius:20px;padding:18px 16px;text-align:left;line-height:1.7;font-size:.93rem;max-height:330px;overflow-y:auto}
+  .age{font-family:'Fredoka';font-size:5.5rem;font-weight:700;line-height:1;background:linear-gradient(180deg,#FF4F9A,#E879A9,#F8AFCB);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .pill{display:inline-flex;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid #F8AFCB;color:#FF4F9A;font-family:'Fredoka';font-weight:600;margin-top:10px}
+  .music{position:fixed;bottom:16px;right:16px;z-index:60;background:#fff;border:none;padding:11px 18px;border-radius:999px;font-family:'Fredoka';font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,.3);cursor:pointer}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+  #ytWrap{display:none;position:fixed;bottom:70px;right:16px;z-index:100;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .envelope{width:240px;height:150px;margin:14px auto;position:relative;background:linear-gradient(145deg,#F8AFCB,#E879A9);border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .flap{position:absolute;top:0;left:0;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-top:84px solid #FF4F9A;border-radius:14px 14px 0 0;transform-origin:top;transition:.6s;z-index:3}
+  .envelope.open .flap{transform:rotateX(180deg)}
+  .seal{position:relative;z-index:4;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="hud"><div class="dots" id="dots"></div><span style="background:rgba(255,249,252,.9);padding:7px 13px;border-radius:999px;font-family:'Fredoka';font-weight:600;font-size:.8rem">🩷 For Bayu</span></div>
+<button class="music" id="musicBtn" onclick="toggleMusic()">🎵 Putar Monokrom - Tulus</button>
+<div id="ytWrap"><iframe id="ytIframe" width="300" height="170" src="https://www.youtube.com/embed/QqJ-Vp8mvbk?enablejsapi=1&loop=1&playlist=QqJ-Vp8mvbk" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+
+<main>
+  <!-- 1 -->
+  <div class="scene active"><div class="card"><span class="badge">✨ ADA SESUATU BUAT KAMU ✨</span><div style="font-size:95px;cursor:pointer" onclick="next()">🎁</div><h1>Hai Bayu Saputra,<br>klik kadonya ya?</h1><p class="sub">Aku bikin ini khusus buat kamu. Jangan di-skip ya, bacanya pelan-pelan aja.</p><button class="btn" onclick="next()">Buka 🎁</button><p style="font-size:.78rem;color:#A88AA0;margin-top:10px">Dari Kayla 🩷</p></div></div>
+
+  <!-- 2 -->
+  <div class="scene"><div class="card"><span class="badge">HARI INI HARI KAMU</span><h1 style="font-size:1.6rem">Bayu Saputra</h1><div style="font-size:1.5rem;margin:8px 0">🎂 🎈 🎉</div><p class="sub">Hari ini bukan hari biasa. Hari ini, 23 tahun yang lalu, orang yang paling aku sayang lahir ke dunia ini.<br><br>Dan aku bersyukur banget, dari sekian banyak orang di dunia, aku bisa kenal kamu.</p><button class="btn" onclick="next()">Lanjut ➜</button></div></div>
+
+  <!-- 3 -->
+  <div class="scene"><div class="card"><span class="badge">HAPPY BIRTHDAY</span><div class="age">23</div><h1>Happy 23rd Birthday!</h1><div class="pill">📅 9 Maret 2004</div><p class="sub">Udah 23 tahun kamu ada di dunia ini. Dan aku nggak pernah bosen bersyukur karena kamu ada.</p><div class="pill" id="countdown">Menghitung ke 9 Maret... 🎂</div><button class="btn" onclick="next()">Tiup Lilinnya 🎂</button></div></div>
+
+  <!-- 4 -->
+  <div class="scene"><div class="card"><span class="badge">MAKE A WISH DULU!</span><div style="font-size:90px" id="cake">🎂</div><h1>Tiup lilinnya, Bayu!</h1><p class="sub" id="wishText">Pejamkan mata. Sebut wish kamu dalam hati. Yang paling kamu mau di umur 23 ini.</p><button class="btn" id="blowBtn" onclick="blow()">Tiup Lilin 🕯️</button><button class="btn btn2" id="cakeNext" style="display:none" onclick="next()">Wish Terkabul! Lanjut ➜</button></div></div>
+
+  <!-- 5 - UCAPAN DEG 1 -->
+  <div class="scene"><div class="card"><span class="badge">BUAT KAMU 💗</span><p class="caveat">Bayu, kamu sadar nggak?</p><p class="sub" style="text-align:left">Kamu itu orangnya tenang, tapi kehadiran kamu tuh ramein hati aku.<br><br>Kayak... hari yang tadinya biasa aja, jadi tiba-tiba ada warnanya cuma karena ada kamu.<br><br>Makanya lagu ini aku pilih. <b>Monokrom</b>. Karena dulu hidup aku ya gitu-gitu aja. Terus kamu datang, semuanya jadi berwarna.</p><button class="btn" onclick="next()">Terus baca ya ➜</button></div></div>
+
+  <!-- 6 - UCAPAN DEG 2 -->
+  <div class="scene"><div class="card"><span class="badge">AKU MAU KAMU TAU INI</span><p class="sub" style="text-align:left">Aku tuh sering mikir...<br><br>Kok bisa ya, ada orang yang cuma dengan jadi dirinya sendiri, udah bikin orang lain ngerasa aman dan nyaman?<br><br>Itu kamu, Bayu.<br><br>Kamu nggak perlu ngelakuin hal yang besar. Kamu cukup ada aja, itu udah cukup banget buat aku.</p><button class="btn" onclick="next()">Masih ada lagi ➜</button></div></div>
+
+  <!-- 7 - SURAT -->
+  <div class="scene"><div class="card"><span class="badge">SURAT BUAT BAYU 💌</span><div class="envelope" id="envelope" onclick="openEnvelope()"><div class="flap"></div><div class="seal">💗</div></div><p class="sub" id="envHint">Klik amplopnya buat buka suratnya!</p><div class="letter" id="letterPaper" style="display:none"><b>Dear Bayu Saputra,</b><br><br>Selamat ulang tahun yang ke-23! 🎉<br><br>Bayu, makasih ya udah lahir, udah tumbuh jadi orang sebaik ini, dan udah mau kenal aku.<br><br>Di umur 23 ini, aku doain kamu sehat terus, bahagia terus, dimudahkan semua urusannya, dan semua mimpi kamu satu-satu jadi kenyataan. Aku tau kamu bisa.<br><br>Semoga di tahun ini, kamu makin sayang sama diri kamu sendiri, sama kayak aku sayang sama kamu.<br><br>Dan semoga... kita masih bisa bareng-bareng di ulang tahun kamu yang ke-24, ke-25, dan seterusnya.<br><br><b>Happy Birthday, Bayu.</b><br><span class="caveat">- dari Kayla 💗</span></div><button class="btn" id="letterNext" style="display:none" onclick="next()">Ada yang terakhir 🔒</button></div></div>
+
+  <!-- 8 - PESAN RAHASIA -->
+  <div class="scene"><div class="card"><span class="badge">PESAN RAHASIA 🔒</span><h1 style="margin-top:10px">Klik amplopnya!</h1><div style="font-size:70px;cursor:pointer" onclick="openSecret()">💌</div><div id="secret" style="display:none;margin-top:10px"><p style="font-family:'Fredoka';font-size:1.25rem;font-weight:700;color:#FF4F9A;line-height:1.5">Bayu, kalau suatu hari kamu ngerasa sendirian, inget ya, ada aku di sini yang selalu bangga sama kamu. 💗</p><p class="sub">Lagu ini buat kamu - Monokrom, Tulus 🎵<br>Putar lagunya sambil baca ini ya.</p></div><button class="btn" id="secretNext" style="display:none" onclick="next()">Ke Finale 🎆</button></div></div>
+
+  <!-- 9 - FINALE -->
+  <div class="scene"><div class="card"><div style="font-size:2rem">🎉 🎂 🎈</div><h1 style="font-family:'Fredoka';font-size:3rem;letter-spacing:3px;background:linear-gradient(90deg,#FF4F9A,#E879A9,#FF4F9A);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 3s linear infinite">BAYU</h1><p style="font-family:'Fredoka';font-weight:700;margin:10px 0">HAPPY 23RD BIRTHDAY<br>9 MARET 2004</p><p class="caveat">Semoga semua wish kamu terkabul!</p><button class="btn" onclick="celebrate()">Rayakan Lagi! 🎆</button><button class="btn btn2" onclick="go(0)">Ulang dari Awal ↺</button><p style="font-size:.78rem;color:#A88AA0;margin-top:12px">Made with 🩷 for Bayu Saputra - by Kayla | 🎵 Monokrom - Tulus</p></div></div>
+</main>
+
+<script>
+const hearts=['💗','💖','💕','✨','🌸'];for(let i=0;i<14;i++){let s=document.createElement('div');s.className='float';s.textContent=hearts[Math.floor(Math.random()*hearts.length)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(Math.random()*16+14)+'px';s.style.animationDuration=(Math.random()*6+5)+'s';s.style.animationDelay=(Math.random()*5)+'s';document.body.appendChild(s)}
+function updateCount(){let now=new Date();let t=new Date(now.getFullYear(),2,9);if(now>t)t.setFullYear(now.getFullYear()+1);let d=t-now;let dd=Math.floor(d/86400000),hh=Math.floor(d%86400000/3600000);let el=document.getElementById('countdown');if(el)el.textContent=`Menuju 9 Maret: ${dd} hari ${hh} jam lagi 🎂`}updateCount();
+const scenes=[...document.querySelectorAll('.scene')];const dots=document.getElementById('dots');scenes.forEach(()=>dots.appendChild(document.createElement('span')));let cur=0;
+function updateDots(){[...dots.children].forEach((d,i)=>d.className=i===cur?'active':'')}updateDots();
+function go(i){scenes[cur].classList.remove('active');cur=i;scenes[cur].classList.add('active');updateDots();celebrateSmall()}
+function next(){go(Math.min(cur+1,scenes.length-1))}
+function blow(){document.getElementById('cake').textContent='🎂 ✨';document.getElementById('wishText').textContent='Yayy! Lilinnya ketiup! Wish kamu pasti terkabul!';document.getElementById('blowBtn').style.display='none';document.getElementById('cakeNext').style.display='flex';celebrate()}
+function openEnvelope(){document.getElementById('envelope').classList.add('open');setTimeout(()=>{document.getElementById('envelope').style.display='none';document.getElementById('envHint').style.display='none';document.getElementById('letterPaper').style.display='block';document.getElementById('letterNext').style.display='flex'},600)}
+function openSecret(){document.getElementById('secret').style.display='block';document.getElementById('secretNext').style.display='flex';celebrate()}
+let playing=false;function toggleMusic(){let w=document.getElementById('ytWrap');let btn=document.getElementById('musicBtn');if(!playing){w.style.display='block';btn.textContent='⏸️ Pause Monokrom - Tulus';playing=true}else{w.style.display='none';btn.textContent='🎵 Putar Monokrom - Tulus';playing=false}}
+const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');let parts=[],animating=false;
+function resize(){cv.width=innerWidth;cv.height=innerHeight}resize();addEventListener('resize',resize);
+function celebrate(){for(let i=0;i<160;i++){parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,c:['#FF4F9A','#FFC947','#FFD6E7','#fff','#E879A9'][Math.floor(Math.random()*5)],s:Math.random()*8+4,r:Math.random()*360})}if(!animating){animating=true;loop()}}
+function celebrateSmall(){for(let i=0;i<30;i++){parts.push({x:Math.random()*innerWidth,y:-10,vx:(Math.random()-.5)*2,vy:Math.random()*3+2,c:['#FF4F9A','#FFC947','#FFD6E7'][Math.floor(Math.random()*3)],s:Math.random()*6+3,r:Math.random()*360})}if(!animating){animating=true;loop()}}
+function loop(){ctx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=5;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);ctx.restore()});parts=parts.filter(p=>p.y<innerHeight+20);if(parts.length)requestAnimationFrame(loop);else{animating=false;ctx.clearRect(0,0,cv.width,cv.height)}}
+</script>
+</body>
+</html>
